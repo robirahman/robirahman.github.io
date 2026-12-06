@@ -426,8 +426,18 @@ main {
   border-bottom: none;
 }
 
+.pub-badges {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+  height: fit-content;
+}
+
 .pub-badge {
   flex-shrink: 0;
+  text-align: center;
   background: var(--color-badge-bg);
   color: var(--color-badge-text);
   font-size: 0.75rem;
@@ -473,18 +483,17 @@ main {
   font-style: italic;
   color: var(--color-muted);
   font-size: 0.9rem;
-  margin-bottom: 0.5rem;
-}
-
-.pub-venue + .pub-note {
-  margin-top: -0.35rem;
 }
 
 .pub-note {
   color: var(--color-link);
   font-size: 0.9rem;
   font-weight: 600;
-  margin-bottom: 0.5rem;
+}
+
+.pub-venue + .pub-links,
+.pub-note + .pub-links {
+  margin-top: 0.5rem;
 }
 
 .pub-links {

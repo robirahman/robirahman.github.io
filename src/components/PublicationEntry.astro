@@ -8,12 +8,15 @@ interface Props {
 
 const { pub } = Astro.props;
 const bibtex = generateBibtex(pub);
-const venue = pub.booktitle || pub.journal || "";
 const id = `bib-${pub.key}`;
 ---
 
 <li class="pub-entry" data-pub>
-  {pub.abbr && <span class="pub-badge">{pub.abbr}</span>}
+  {pub.venues.some((v) => v.abbr) && (
+    <div class="pub-badges">
+      {pub.venues.filter((v) => v.abbr).map((v) => <span class="pub-badge">{v.abbr}</span>)}
+    </div>
+  )}
   {pub.thumbnail && (
     <img class="pub-thumbnail" src={pub.thumbnail} alt={`${pub.title} thumbnail`} loading="lazy" />
   )}
@@ -31,8 +34,12 @@ const id = `bib-${pub.key}`;
         </>
       ))}
     </div>
-    {venue && <div class="pub-venue">{venue}, {pub.year}</div>}
-    {pub.note && <div class="pub-note">{pub.note}</div>}
+    {pub.venues.map((v) => (
+      <>
+        <div class="pub-venue">{v.name}, {v.year}</div>
+        {v.note && <div class="pub-note">{v.note}</div>}
+      </>
+    ))}
     <div class="pub-links">
       {pub.html && (
         <a href={pub.html} target="_blank" rel="noopener">

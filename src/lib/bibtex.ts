@@ -2,6 +2,15 @@ import { parse } from "bibtex-parse";
 import fs from "node:fs";
 import path from "node:path";
 
+export interface Venue {
+  name: string;
+  year: number;
+  abbr?: string;
+  note?: string;
+  /** Every venue the paper appeared at, primary (booktitle/journal) first. */
+  venues: Venue[];
+}
+
 export interface Publication {
   key: string;
   type: string;
@@ -42,12 +51,27 @@ export function loadPublications(): Publication[] {
       const fields = Object.fromEntries(
         (e.fields || []).map((f: any) => [f.name, f.value])
       );
+      const year = parseInt(fields.year || "0", 10);
+      const venues: Venue[] = [];
+      const primary = fields.booktitle || fields.journal;
+      if (primary) {
+        venues.push({ name: primary, year, abbr: fields.abbr, note: fields.note });
+      }
+      // Additional venues: booktitle2/abbr2/year2/note2, booktitle3/..., etc.
+      for (let n = 2; fields[`booktitle${n}`]; n++) {
+        venues.push({
+          name: fields[`booktitle${n}`],
+          year: parseInt(fields[`year${n}`] || String(year), 10),
+          abbr: fields[`abbr${n}`],
+          note: fields[`note${n}`],
+        });
+      }
       return {
         key: e.key,
         type: e.type,
         title: fields.title || "",
         authors: parseAuthors(fields.author || ""),
-        year: parseInt(fields.year || "0", 10),
+        year,
         journal: fields.journal,
         booktitle: fields.booktitle,
         doi: fields.doi,
@@ -58,6 +82,7 @@ export function loadPublications(): Publication[] {
         thumbnail: fields.thumbnail,
         abbr: fields.abbr,
         note: fields.note,
+        venues,
         selected: fields.selected === "true",
       };
     })
