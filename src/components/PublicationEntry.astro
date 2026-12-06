@@ -32,6 +32,7 @@ const id = `bib-${pub.key}`;
       ))}
     </div>
     {venue && <div class="pub-venue">{venue}, {pub.year}</div>}
+    {pub.note && <div class="pub-note">{pub.note}</div>}
     <div class="pub-links">
       {pub.html && (
         <a href={pub.html} target="_blank" rel="noopener">

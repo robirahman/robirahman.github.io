@@ -17,6 +17,7 @@ export interface Publication {
   pdf?: string;
   thumbnail?: string;
   abbr?: string;
+  note?: string;
   selected?: boolean;
 }
 
@@ -56,6 +57,7 @@ export function loadPublications(): Publication[] {
         pdf: fields.pdf,
         thumbnail: fields.thumbnail,
         abbr: fields.abbr,
+        note: fields.note,
         selected: fields.selected === "true",
       };
     })

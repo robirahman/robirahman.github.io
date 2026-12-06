@@ -476,6 +476,17 @@ main {
   margin-bottom: 0.5rem;
 }
 
+.pub-venue + .pub-note {
+  margin-top: -0.35rem;
+}
+
+.pub-note {
+  color: var(--color-link);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
 .pub-links {
   display: flex;
   gap: 0.5rem;

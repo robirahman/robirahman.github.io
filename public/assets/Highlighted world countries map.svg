@@ -155,7 +155,7 @@
  *
  */
   /* Highlight selected countries */
-  .ca, .us, .bs, .mx, .cr, .co, .cl, .ar, .ie, .gb, .fr, .ad, .es, .pt, .it, .va, .ch, .cz, .de, .be, .nl, .dk, .se, .no, .ma, .tr, .bd, .pr, .kr {
+  .ca, .us, .bs, .mx, .cr, .co, .cl, .ar, .ie, .gb, .fr, .ad, .es, .pt, .it, .va, .ch, .cz, .de, .be, .nl, .dk, .se, .no, .ma, .tr, .bd, .pr, .kr, .au {
     fill: #4287f5;
     opacity: 1;
   }
@@ -169,7 +169,7 @@
   /* Overseas territories of visited countries that I have not been to.
      Placed after the highlight rule so it overrides the inherited
      parent-country fill (equal specificity, later rule wins). */
-  .gf, .gp, .mq, .re, .yt, .bq {
+  .gf, .gp, .mq, .re, .yt, .bq, .cx, .cc, .hm, .nf {
     fill: #c0c0c0;
   }
 
