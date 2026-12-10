@@ -9,6 +9,8 @@ export interface Venue {
   note?: string;
   /** Every venue the paper appeared at, primary (booktitle/journal) first. */
   venues: Venue[];
+  /** Year of the earliest venue; used to group and sort the list. */
+  firstYear: number;
 }
 
 export interface Publication {
@@ -83,10 +85,11 @@ export function loadPublications(): Publication[] {
         abbr: fields.abbr,
         note: fields.note,
         venues,
+        firstYear: Math.min(year, ...venues.map((v) => v.year)),
         selected: fields.selected === "true",
       };
     })
-    .sort((a: Publication, b: Publication) => b.year - a.year);
+    .sort((a: Publication, b: Publication) => b.firstYear - a.firstYear);
 }
 
 export function generateBibtex(pub: Publication): string {
